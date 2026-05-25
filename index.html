@@ -1,0 +1,570 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>United Biomes | Season 2 - Java &amp; Bedrock Minecraft Server</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#131313",
+                      "on-tertiary": "#5d1900",
+                      "lime-squeeze": "#c7ff69",
+                      "on-background": "#e5e2e1",
+                      "surface-container-low": "#1c1b1b",
+                      "error-container": "#93000a",
+                      "on-primary": "#233600",
+                      "skybound-blue": "#478bff",
+                      "on-surface": "#e5e2e1",
+                      "inverse-primary": "#476800",
+                      "surface-variant": "#353534",
+                      "on-secondary-fixed-variant": "#352eb9",
+                      "on-secondary-fixed": "#0d006a",
+                      "secondary-fixed-dim": "#c2c1ff",
+                      "surface-tint": "#a2d746",
+                      "surface-container-highest": "#353534",
+                      "midnight-abyss": "#141414",
+                      "primary-fixed": "#bdf45f",
+                      "sunset-orange": "#ff6d38",
+                      "surface": "#131313",
+                      "golden-rod": "#ffc412",
+                      "on-primary-fixed-variant": "#344e00",
+                      "tertiary-container": "#ffdbd0",
+                      "tertiary-fixed-dim": "#ffb59d",
+                      "inverse-on-surface": "#313030",
+                      "emerald-sprint": "#00a652",
+                      "on-error-container": "#ffdad6",
+                      "secondary-container": "#352eb9",
+                      "on-surface-variant": "#c3c9b2",
+                      "secondary": "#c2c1ff",
+                      "on-secondary": "#1b03a5",
+                      "tertiary-fixed": "#ffdbd0",
+                      "error": "#ffb4ab",
+                      "primary": "#ffffff",
+                      "outline-variant": "#434937",
+                      "surface-container": "#201f1f",
+                      "outline": "#8d937e",
+                      "lavender-mist": "#ccccff",
+                      "tertiary": "#ffffff",
+                      "secondary-fixed": "#e2dfff",
+                      "ghost-white": "#fdf9f0",
+                      "on-secondary-container": "#aeadff",
+                      "inverse-surface": "#e5e2e1",
+                      "on-primary-container": "#4b6f00",
+                      "surface-container-high": "#2a2a2a",
+                      "on-tertiary-fixed": "#390c00",
+                      "surface-dim": "#131313",
+                      "on-tertiary-fixed-variant": "#832600",
+                      "surface-bright": "#393939",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-error": "#690005",
+                      "primary-container": "#bdf45f",
+                      "primary-fixed-dim": "#a2d746",
+                      "on-tertiary-container": "#b53901",
+                      "on-primary-fixed": "#121f00",
+                      "amethyst-glow": "#7a78ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "padding-card-lg-side": "65.7px",
+                      "gap-element": "18px",
+                      "padding-card-lg-bottom": "108px",
+                      "gap-section": "27px",
+                      "padding-card-lg-top": "55.8px",
+                      "padding-card": "26px"
+              },
+              "fontFamily": {
+                      "subheading": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Bebas Neue"],
+                      "caption": ["Inter"],
+                      "headline-sm": ["Bebas Neue"],
+                      "display": ["Bebas Neue"],
+                      "headline-xl": ["Bebas Neue"],
+                      "label": ["Inter"],
+                      "body": ["Inter"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        :root {
+            --clamp-display: clamp(64px, 15vw, 165px);
+            --clamp-h1: clamp(48px, 12vw, 108px);
+            --clamp-h2: clamp(32px, 6vw, 54px);
+            --clamp-h3: clamp(24px, 4vw, 32px);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        @keyframes blob {
+            0%, 100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
+            50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+        @keyframes glare {
+            0% { transform: translateX(-100%) skewX(-15deg); }
+            100% { transform: translateX(200%) skewX(-15deg); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-blob { animation: blob 8s ease-in-out infinite; }
+        .glare-effect:hover::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+            animation: glare 0.8s ease-in-out;
+        }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        .clamp-display { font-size: var(--clamp-display); line-height: 0.85; letter-spacing: -0.04em; }
+        .clamp-h1 { font-size: var(--clamp-h1); line-height: 0.9; letter-spacing: -0.03em; }
+        .clamp-h2 { font-size: var(--clamp-h2); line-height: 0.95; letter-spacing: -0.02em; }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #131313; }
+        ::-webkit-scrollbar-thumb { background: #c7ff69; border-radius: 10px; }
+        
+        body { overflow-x: hidden; width: 100%; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-lime-squeeze selection:text-midnight-abyss">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-[100] bg-background/80 backdrop-blur-md border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 h-20 flex justify-between items-center">
+<div class="font-headline-sm text-2xl text-on-surface tracking-wider">UNITED BIOMES</div>
+<div class="hidden md:flex space-x-9 items-center">
+<a class="font-body text-sm text-lime-squeeze border-b-2 border-lime-squeeze pb-1" href="#">Status</a>
+<a class="font-body text-sm text-on-surface hover:text-lime-squeeze transition-colors" href="#">Season 2</a>
+<a class="font-body text-sm text-on-surface hover:text-lime-squeeze transition-colors" href="#">Features</a>
+<a class="font-body text-sm text-on-surface hover:text-lime-squeeze transition-colors" href="#">FAQ</a>
+</div>
+<a href="https://discord.gg/vwjDavTF6e" target="_blank" rel="noopener noreferrer" class="bg-lime-squeeze text-midnight-abyss px-6 py-2 rounded-full font-label text-xs font-bold hover:scale-95 transition-transform inline-block">Join Discord</a>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex flex-col items-center justify-center pt-32 pb-24 overflow-hidden">
+<!-- Decorative Elements (low z-index) -->
+<div class="absolute top-20 left-[10%] w-64 h-64 bg-amethyst-glow/10 blur-3xl animate-blob z-0"></div>
+<div class="absolute bottom-20 right-[10%] w-96 h-96 bg-lime-squeeze/5 blur-3xl animate-blob z-0" style="animation-delay: -2s;"></div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 relative z-10 text-center">
+<div class="inline-block bg-emerald-sprint text-white px-4 py-1 rounded-full font-label text-xs font-bold tracking-widest mb-8 animate-float">
+            JAVA + BEDROCK CROSSPLAY
+        </div>
+<h1 class="clamp-display font-display text-white mb-6">
+            UNITED BIOMES
+        </h1>
+<h2 class="clamp-h2 font-headline-lg text-lime-squeeze mb-10">
+            SEASON 2 — A FRESH START
+        </h2>
+<div class="max-w-3xl mx-auto">
+<p class="font-subheading text-lg md:text-xl text-on-surface-variant mb-12 leading-relaxed">
+                The ultimate community-driven Minecraft experience. Experience a completely reset world and seamless play between all devices. Your adventure begins now.
+            </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<a href="#connect" class="bg-lime-squeeze text-midnight-abyss px-12 py-5 rounded-full font-headline-sm text-xl glare-effect relative overflow-hidden transition-transform hover:scale-105 active:scale-95 inline-block">JOIN SERVER</a>
+<a href="https://discord.gg/vwjDavTF6e" target="_blank" rel="noopener noreferrer" class="border-2 border-on-surface text-on-surface px-12 py-5 rounded-full font-headline-sm text-xl hover:bg-on-surface hover:text-midnight-abyss transition-all inline-block">JOIN DISCORD</a>
+</div>
+</div>
+</section>
+<!-- Live Status -->
+<section class="py-20 md:py-32 bg-surface-container-low border-y border-outline-variant overflow-hidden">
+<div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+<div class="flex flex-col md:flex-row items-center justify-between gap-12 text-center md:text-left">
+<div class="flex items-center gap-6">
+<div class="w-4 h-4 rounded-full bg-lime-squeeze shadow-[0_0_20px_#c7ff69]" id="status-dot" style="background-color: rgb(199, 255, 105); box-shadow: rgb(199, 255, 105) 0px 0px 15px;"></div>
+<div>
+<div class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Server Status</div>
+<div class="font-headline-sm text-2xl text-lime-squeeze" id="status-text" style="color: rgb(199, 255, 105);">SERVER ONLINE</div>
+</div>
+</div>
+<div>
+<div class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Daily Schedule</div>
+<div class="font-headline-sm text-2xl">10:00 AM - 10:00 PM EST</div>
+</div>
+<div class="flex flex-col items-center md:items-end">
+<div class="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1" id="timer-label">Server shuts down in...</div>
+<div class="font-display text-5xl md:text-6xl text-white tabular-nums tracking-tighter" id="countdown">11:45:35</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Connection Cards -->
+<section id="connect" class="py-24 md:py-40">
+<div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+<!-- Java Card -->
+<div class="group relative bg-midnight-abyss border-2 border-skybound-blue/20 p-10 md:p-14 rounded-[40px] hover:border-skybound-blue transition-all duration-500 overflow-hidden">
+<div class="absolute -top-24 -right-24 w-48 h-48 bg-skybound-blue/5 blur-3xl rounded-full transition-all group-hover:scale-150"></div>
+<div class="relative z-10">
+<span class="material-symbols-outlined text-skybound-blue text-5xl mb-8">computer</span>
+<h3 class="clamp-h2 font-headline-lg text-white mb-4">JAVA EDITION</h3>
+<p class="font-body text-lg text-on-surface-variant mb-10 max-w-sm">For PC players using the standard Minecraft launcher.</p>
+<div class="bg-surface-container-high p-5 rounded-2xl flex justify-between items-center border border-outline-variant">
+<code class="font-mono text-lime-squeeze text-sm md:text-base break-all">know-chassis.gl.joinmc.link</code>
+<button class="text-on-surface hover:text-lime-squeeze transition-colors ml-4" onclick="copyToClipboard('know-chassis.gl.joinmc.link', this)">
+<span class="material-symbols-outlined">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bedrock Card -->
+<div class="group relative bg-midnight-abyss border-2 border-sunset-orange/20 p-10 md:p-14 rounded-[40px] hover:border-sunset-orange transition-all duration-500 overflow-hidden">
+<div class="absolute -top-24 -right-24 w-48 h-48 bg-sunset-orange/5 blur-3xl rounded-full transition-all group-hover:scale-150"></div>
+<div class="relative z-10">
+<span class="material-symbols-outlined text-sunset-orange text-5xl mb-8">smartphone</span>
+<h3 class="clamp-h2 font-headline-lg text-white mb-4">BEDROCK EDITION</h3>
+<p class="font-body text-lg text-on-surface-variant mb-10 max-w-sm">For Mobile, Console, and Windows 10 players.</p>
+<div class="flex flex-col gap-4">
+<div class="bg-surface-container-high p-5 rounded-2xl flex justify-between items-center border border-outline-variant">
+<code class="font-mono text-lime-squeeze text-sm md:text-base">147.185.221.212</code>
+<button class="text-on-surface hover:text-lime-squeeze transition-colors ml-4" onclick="copyToClipboard('147.185.221.212', this)">
+<span class="material-symbols-outlined">content_copy</span>
+</button>
+</div>
+<div class="bg-surface-container-high p-5 rounded-2xl flex justify-between items-center border border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="font-label text-xs text-on-surface-variant">PORT:</span>
+<code class="font-mono text-lime-squeeze text-sm md:text-base">20858</code>
+</div>
+<button class="text-on-surface hover:text-lime-squeeze transition-colors ml-4" onclick="copyToClipboard('20858', this)">
+<span class="material-symbols-outlined">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Season 2 -->
+<section class="py-24 md:py-40">
+<div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+<h2 class="clamp-h1 font-display text-center mb-24 reveal active">WHY SEASON 2?</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+<div class="bg-amethyst-glow p-8 rounded-[40px] reveal active" style="transition-delay: 100ms">
+<span class="material-symbols-outlined text-white text-4xl mb-6">public</span>
+<h4 class="font-headline-sm text-xl text-white mb-3">FULL WORLD RESET</h4>
+<p class="font-body text-sm text-white/80 leading-relaxed">A brand new 1.20+ seed waiting to be conquered.</p>
+</div>
+<div class="bg-emerald-sprint p-8 rounded-[40px] reveal active" style="transition-delay: 200ms">
+<span class="material-symbols-outlined text-white text-4xl mb-6">restart_alt</span>
+<h4 class="font-headline-sm text-xl text-white mb-3">FRESH START</h4>
+<p class="font-body text-sm text-white/80 leading-relaxed">Everyone starts from scratch. No legacy wealth or advantages.</p>
+</div>
+<div class="bg-golden-rod p-8 rounded-[40px] reveal active" style="transition-delay: 300ms">
+<span class="material-symbols-outlined text-midnight-abyss text-4xl mb-6">explore</span>
+<h4 class="font-headline-sm text-xl text-midnight-abyss mb-3">NEW EXPLORATION</h4>
+<p class="font-body text-sm text-midnight-abyss/80 leading-relaxed">Custom structures and hidden rewards scattered across biomes.</p>
+</div>
+<div class="bg-skybound-blue p-8 rounded-[40px] reveal active" style="transition-delay: 400ms">
+<span class="material-symbols-outlined text-white text-4xl mb-6">trending_up</span>
+<h4 class="font-headline-sm text-xl text-white mb-3">EQUAL PROGRESS</h4>
+<p class="font-body text-sm text-white/80 leading-relaxed">Everyone starts from scratch. No legacy wealth.</p>
+</div>
+<div class="bg-sunset-orange p-8 rounded-[40px] reveal active" style="transition-delay: 500ms">
+<span class="material-symbols-outlined text-white text-4xl mb-6">groups</span>
+<h4 class="font-headline-sm text-xl text-white mb-3">BETTER COMMUNITY</h4>
+<p class="font-body text-sm text-white/80 leading-relaxed">Enhanced systems for a tighter, more friendly survival experience.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Bento -->
+<section class="py-24 md:py-40 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+<div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-20 reveal active">
+<div>
+<div class="font-label text-xs text-lime-squeeze uppercase tracking-widest mb-4">The Essentials</div>
+<h2 class="clamp-h1 font-display">SERVER FEATURES</h2>
+</div>
+<p class="max-w-md font-body text-lg text-on-surface-variant lg:text-right mt-6 lg:mt-0 leading-relaxed">
+                Optimized for the best possible survival experience without the bloat of traditional servers.
+            </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+<div class="lg:col-span-3 bg-surface-container p-10 rounded-[40px] border border-outline-variant flex flex-col justify-end min-h-[280px] reveal active">
+<span class="material-symbols-outlined text-lime-squeeze text-4xl mb-6">swap_calls</span>
+<h4 class="font-headline-sm text-2xl mb-3">INSTANT TPA</h4>
+<p class="font-body text-on-surface-variant leading-relaxed">Teleport to your friends instantly with fair cooldowns to maintain survival integrity.</p>
+</div>
+<div class="lg:col-span-3 bg-surface-container p-10 rounded-[40px] border border-outline-variant flex flex-col justify-end min-h-[280px] reveal active">
+<span class="material-symbols-outlined text-amethyst-glow text-4xl mb-6">face</span>
+<h4 class="font-headline-sm text-2xl mb-3">SKIN RESTORER</h4>
+<p class="font-body text-on-surface-variant leading-relaxed">Bedrock players see Java skins and vice-versa. Everyone looks exactly how they should.</p>
+</div>
+<div class="lg:col-span-3 bg-surface-container p-10 rounded-[40px] border border-outline-variant flex flex-col justify-end min-h-[280px] reveal active">
+<span class="material-symbols-outlined text-sunset-orange text-4xl mb-6">gavel</span>
+<h4 class="font-headline-sm text-2xl mb-3">FAIR STAFF</h4>
+<p class="font-body text-on-surface-variant leading-relaxed">No admin abuse. Ever. Strictly monitored logs and professional moderation.</p>
+</div>
+<div class="lg:col-span-3 bg-surface-container p-10 rounded-[40px] border border-outline-variant flex flex-col justify-end min-h-[280px] reveal active">
+<span class="material-symbols-outlined text-skybound-blue text-4xl mb-6">memory</span>
+<h4 class="font-headline-sm text-2xl mb-3">PAPER OPTIMIZED</h4>
+<p class="font-body text-on-surface-variant leading-relaxed">Silky smooth 20 TPS gameplay even with high player counts on our high-end hardware.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust -->
+<section class="py-24 md:py-40 overflow-hidden">
+<div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+<div class="text-center mb-24 reveal active">
+<h2 class="clamp-h1 font-display">BUILT FOR FAIR PLAY</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
+<div class="flex flex-col items-center text-center reveal active" style="transition-delay: 100ms">
+<div class="w-20 h-20 rounded-full bg-lime-squeeze/10 flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-lime-squeeze text-4xl" style="font-variation-settings: 'FILL' 1;">gavel</span>
+</div>
+<h3 class="font-headline-sm text-lg mb-4">NO ADMIN ABUSE</h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">Staff have zero access to creative or game-breaking commands.</p>
+</div>
+<div class="flex flex-col items-center text-center reveal active" style="transition-delay: 200ms">
+<div class="w-20 h-20 rounded-full bg-skybound-blue/10 flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-skybound-blue text-4xl" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<h3 class="font-headline-sm text-lg mb-4">COMMUNITY-FIRST</h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">Core gameplay and updates are shaped by community votes.</p>
+</div>
+<div class="flex flex-col items-center text-center reveal active" style="transition-delay: 300ms">
+<div class="w-20 h-20 rounded-full bg-amethyst-glow/10 flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-amethyst-glow text-4xl" style="font-variation-settings: 'FILL' 1;">balance</span>
+</div>
+<h3 class="font-headline-sm text-lg mb-4">BALANCED PROGRESS</h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">A fair level playing field where dedication defines success.</p>
+</div>
+<div class="flex flex-col items-center text-center reveal active" style="transition-delay: 400ms">
+<div class="w-20 h-20 rounded-full bg-emerald-sprint/10 flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-emerald-sprint text-4xl" style="font-variation-settings: 'FILL' 1;">shield_person</span>
+</div>
+<h3 class="font-headline-sm text-lg mb-4">FAIR STAFF TEAM</h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">Professional, unbiased moderation for a safe environment.</p>
+</div>
+<div class="flex flex-col items-center text-center reveal active" style="transition-delay: 500ms">
+<div class="w-20 h-20 rounded-full bg-sunset-orange/10 flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-sunset-orange text-4xl" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+</div>
+<h3 class="font-headline-sm text-lg mb-4">LONG-TERM FOCUS</h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">Designed for longevity with no plans for frequent wipes.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Performance -->
+<section class="py-24 md:py-40 bg-midnight-abyss overflow-hidden">
+<div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+<div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+<div class="flex-1 reveal active">
+<div class="font-label text-xs text-sunset-orange uppercase tracking-widest mb-4">Technical Specs</div>
+<h2 class="clamp-h1 font-display mb-8">RYZEN 5 POWERED</h2>
+<p class="font-body text-lg text-on-surface-variant mb-12 leading-relaxed">
+                    UNITED BIOMES runs on a Ryzen 5 powered Paper setup with 12+ GB DDR5 RAM to maintain stable survival gameplay and smooth Java + Bedrock crossplay performance.
+                </p>
+<div class="flex flex-wrap gap-3">
+<div class="px-6 py-3 bg-surface-container rounded-full border border-outline-variant font-label text-xs text-on-surface font-bold">Ryzen 5 Powered</div>
+<div class="px-6 py-3 bg-surface-container rounded-full border border-outline-variant font-label text-xs text-on-surface font-bold">DDR5 Memory</div>
+<div class="px-6 py-3 bg-surface-container rounded-full border border-outline-variant font-label text-xs text-on-surface font-bold">Paper Optimized</div>
+<div class="px-6 py-3 bg-surface-container rounded-full border border-outline-variant font-label text-xs text-on-surface font-bold">Crossplay Enabled</div>
+<div class="px-6 py-3 bg-surface-container rounded-full border border-outline-variant font-label text-xs text-on-surface font-bold">Stable TPS</div>
+</div>
+</div>
+<div class="flex-1 w-full reveal active">
+<div class="w-full aspect-square bg-gradient-to-br from-sunset-orange/20 to-lime-squeeze/20 rounded-[40px] relative overflow-hidden flex items-center justify-center">
+<img alt="Server Hardware" class="w-full h-full object-cover opacity-50 grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbsg6JAColEedB_JuOesTUOou_IQVnck8rjrjmHOwTXIrOkl0jnJTfmllzlM89tCFMpx5Jd2bqNY6uLPbGWF22XLHmq7YT0n0WuVS0YdCZ4DDn3e1ypV4Yc_nz2jAvRnCyzZDXZwf6J22KtLLvosRXSA9SStoCt_NNRDWeeLtTupK570r20hZEaaM3ZnrhLEM4tmtceW2D8r5uOEl_h2ZPnrmVkU0uOKplc_O5cDZ8fuG-aP-onLs66xSrK8RLrJwZ-p3waTU0lw">
+<div class="absolute inset-0 bg-gradient-to-t from-midnight-abyss/80 to-transparent"></div>
+<div class="absolute bottom-10 left-10">
+<div class="font-display text-7xl md:text-8xl leading-none text-white">20.0</div>
+<div class="font-label text-xs text-lime-squeeze uppercase tracking-widest mt-2">STABLE TPS</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats -->
+<section class="py-24 md:py-40">
+<div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-surface-container p-12 rounded-[40px] text-center border border-outline-variant reveal active">
+<div class="font-display text-8xl text-lime-squeeze mb-6">24/7</div>
+<h4 class="font-headline-sm text-2xl mb-2">COMMUNITY</h4>
+<p class="font-body text-on-surface-variant">The world is always alive.</p>
+</div>
+<div class="bg-surface-container p-12 rounded-[40px] text-center border border-outline-variant reveal active" style="transition-delay: 150ms">
+<div class="font-display text-8xl text-skybound-blue mb-6">100%</div>
+<h4 class="font-headline-sm text-2xl mb-2">CROSSPLAY</h4>
+<p class="font-body text-on-surface-variant">Play on any platform.</p>
+</div>
+<div class="bg-surface-container p-12 rounded-[40px] text-center border border-outline-variant reveal active" style="transition-delay: 300ms">
+<div class="font-display text-8xl text-amethyst-glow mb-6">DAILY</div>
+<h4 class="font-headline-sm text-2xl mb-2">EVENTS</h4>
+<p class="font-body text-on-surface-variant">There's always something to do.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Discord CTA Banner -->
+<section class="py-24 md:py-40 px-6">
+<div class="max-w-7xl mx-auto bg-amethyst-glow rounded-[60px] p-12 md:p-24 text-center relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-white/10 blur-[100px] rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-125 transition-transform duration-1000"></div>
+<div class="relative z-10">
+<h2 class="clamp-h1 font-display text-white mb-10">JOIN THE UNITED BIOMES COMMUNITY</h2>
+<div class="max-w-2xl mx-auto">
+<p class="font-subheading text-lg md:text-xl text-white/80 mb-14 leading-relaxed">Set up your AuthMe account, participate in events, and chat with hundreds of other players.</p>
+</div>
+<a href="https://discord.gg/vwjDavTF6e" target="_blank" rel="noopener noreferrer" class="bg-white text-amethyst-glow px-12 py-6 rounded-full font-headline-sm text-2xl hover:scale-105 active:scale-95 transition-transform shadow-2xl inline-block">LAUNCH DISCORD INVITE</a>
+</div>
+</div>
+</section>
+<!-- FAQ Accordion -->
+<section class="py-24 md:py-40 bg-ghost-white">
+<div class="max-w-4xl mx-auto px-6">
+<h2 class="clamp-h1 font-display text-midnight-abyss text-center mb-24">FAQ</h2>
+<div class="space-y-6">
+<div class="bg-white rounded-[32px] p-8 md:p-10 shadow-sm border border-midnight-abyss/5">
+<button class="w-full flex justify-between items-center text-left" onclick="toggleAccordion(this)">
+<span class="font-headline-sm text-xl md:text-2xl text-midnight-abyss">DO I NEED TO BE WHITELISTED?</span>
+<span class="material-symbols-outlined text-midnight-abyss transition-transform">add</span>
+</button>
+<div class="hidden mt-8 font-body text-midnight-abyss/60 leading-relaxed text-lg">No, we do not have a whitelist. Our server uses the AuthMe plugin for secure authentication, allowing anyone to join and protect their account with a password in-game.</div>
+</div>
+<div class="bg-white rounded-[32px] p-8 md:p-10 shadow-sm border border-midnight-abyss/5">
+<button class="w-full flex justify-between items-center text-left" onclick="toggleAccordion(this)">
+<span class="font-headline-sm text-xl md:text-2xl text-midnight-abyss">How do I join on console?</span>
+<span class="material-symbols-outlined text-midnight-abyss transition-transform">add</span>
+</button>
+<div class="hidden mt-8 font-body text-midnight-abyss/60 leading-relaxed text-lg">
+                    Console players can join using the Bedrock IP and port. For PlayStation/Xbox/Switch, you may need to use a DNS redirect or a mobile app like "BedrockTogether" to see the server in your LAN tab.
+                </div>
+</div>
+<div class="bg-white rounded-[32px] p-8 md:p-10 shadow-sm border border-midnight-abyss/5">
+<button class="w-full flex justify-between items-center text-left" onclick="toggleAccordion(this)">
+<span class="font-headline-sm text-xl md:text-2xl text-midnight-abyss">Will Season 2 end?</span>
+<span class="material-symbols-outlined text-midnight-abyss transition-transform">add</span>
+</button>
+<div class="hidden mt-8 font-body text-midnight-abyss/60 leading-relaxed text-lg">
+                    Season 2 is intended to be a long-term world. We only reset when the community votes for it or a major Minecraft update necessitates it.
+                </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-midnight-abyss w-full py-24 border-t border-outline-variant/10">
+<div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+<div class="flex flex-col lg:flex-row justify-between items-center gap-12">
+<div class="font-headline-sm text-3xl text-on-surface">UNITED BIOMES</div>
+<div class="flex flex-wrap justify-center gap-8 md:gap-12">
+<a class="font-label text-xs text-on-surface-variant hover:text-lime-squeeze transition-colors uppercase tracking-widest" href="#">Terms</a>
+<a class="font-label text-xs text-on-surface-variant hover:text-lime-squeeze transition-colors uppercase tracking-widest" href="#">Privacy</a>
+<a class="font-label text-xs text-on-surface-variant hover:text-lime-squeeze transition-colors uppercase tracking-widest" href="#">Rules</a>
+<a class="font-label text-xs text-on-surface-variant hover:text-lime-squeeze transition-colors uppercase tracking-widest" href="#">Staff</a>
+</div>
+<div class="font-body text-sm text-on-surface-variant opacity-60 text-center lg:text-right max-w-xs leading-relaxed">
+                © 2024 United Biomes. Not an official Minecraft product.
+            </div>
+</div>
+</div>
+</footer>
+<script>
+    // Reveal animation on scroll
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.05 });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // Countdown Timer Logic
+    function updateTimer() {
+        const now = new Date();
+        const currentHour = now.getHours();
+        const currentMin = now.getMinutes();
+        const currentSec = now.getSeconds();
+
+        const statusDot = document.getElementById('status-dot');
+        const statusText = document.getElementById('status-text');
+        const timerLabel = document.getElementById('timer-label');
+        const countdownDisplay = document.getElementById('countdown');
+
+        const isOnline = currentHour >= 10 && currentHour < 22;
+
+        if (isOnline) {
+            statusDot.style.backgroundColor = '#c7ff69';
+            statusDot.style.boxShadow = '0 0 15px #c7ff69';
+            statusText.innerText = 'SERVER ONLINE';
+            statusText.style.color = '#c7ff69';
+            timerLabel.innerText = 'Server shuts down in...';
+            
+            let h = 21 - currentHour;
+            let m = 59 - currentMin;
+            let s = 59 - currentSec;
+            countdownDisplay.innerText = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        } else {
+            statusDot.style.backgroundColor = '#ff6d38';
+            statusDot.style.boxShadow = '0 0 15px #ff6d38';
+            statusText.innerText = 'SERVER OFFLINE';
+            statusText.style.color = '#ff6d38';
+            timerLabel.innerText = 'Server starts in...';
+
+            let h;
+            if (currentHour >= 22) {
+                h = (10 + (23 - currentHour));
+            } else {
+                h = 9 - currentHour;
+            }
+            let m = 59 - currentMin;
+            let s = 59 - currentSec;
+            countdownDisplay.innerText = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // FAQ Toggle
+    function toggleAccordion(btn) {
+        const content = btn.nextElementSibling;
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isHidden = content.classList.contains('hidden');
+        
+        // Close others
+        document.querySelectorAll('.bg-white .mt-8').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('.bg-white .material-symbols-outlined').forEach(el => el.innerText = 'add');
+
+        if (isHidden) {
+            content.classList.remove('hidden');
+            icon.innerText = 'remove';
+        }
+    }
+
+    // Copy to clipboard helper
+    function copyToClipboard(text, btn) {
+        navigator.clipboard.writeText(text);
+        const originalIcon = btn.innerHTML;
+        btn.innerHTML = '<span class="material-symbols-outlined text-lime-squeeze">check</span>';
+        setTimeout(() => {
+            btn.innerHTML = originalIcon;
+        }, 2000);
+    }
+</script>
+
+
+</body></html>
